@@ -1,0 +1,109 @@
+* {
+    border: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+.sign-in-and-sign-up {
+    width: 100%;
+    max-width: 850px;
+    display: flex;
+    justify-content: space-between;
+    margin: 30px auto;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.sign-in,
+.sign-up {
+    display: flex;
+    flex-direction: column;
+    width: 380px;
+    min-width: 300px;
+}
+
+.title {
+    margin: 10px 0;
+}
+
+.group {
+    position: relative;
+    margin: 45px 0;
+}
+
+.form-input {
+    background: none;
+    background-color: white;
+    font-size: 18px;
+    padding: 10px 10px 10px 5px;
+    display: block;
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid grey;
+    margin: 25px 0;
+}
+
+.form-input:focus {
+    outline: none;
+    border-bottom: 1px solid black;
+}
+
+.form-input-label {
+    color: grey;
+    font-size: 16px;
+    font-weight: normal;
+    position: absolute;
+    pointer-events: none;
+    left: 5px;
+    top: -15px;
+    transition: 300ms ease all;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    gap: 10px;
+
+}
+
+.custom-button {
+
+
+    border: none;
+    width: 100%;
+    border-radius: 10px;
+    padding: 15px 40px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 16px;
+    transition: all 0.3s ease-in-out;
+    color: white;
+    background-color: black;
+}
+
+.custom-button:hover {
+
+    opacity: 0.7;
+}
+
+.google-sign-in {
+    color: white;
+    background-color: #f05123;
+    border: 2px solid #f05123;
+}
+
+.google-sign-in:hover {
+    color: #f05123;
+    background-color: transparent;
+    border: 2px solid #f05123;
+}

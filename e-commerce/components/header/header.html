@@ -1,0 +1,80 @@
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="header.css">
+
+<header>
+  <a href="../../pages/home/home.html" target="_parent">
+    <img src="../../assets/Icons/logo.svg" alt="crown logo" style="cursor: pointer;">
+  </a>
+  <ul class="header-list">
+    <a href="../../pages/home/home.html" target="_parent">
+      <li>Home</li>
+    </a>
+    <a href="../../pages/shop/shop.html" target="_parent">
+      <li>Shop</li>
+    </a>
+    <a href="#" target="_parent">
+      <li>Contact</li>
+    </a>
+    <a href="../../pages/login/login.html" class="sign-in-button" target="_parent">
+      <li>Sign In</li>
+    </a>
+    <a href="../../pages/cart/cart.html" target="_parent" class="cart-container">
+
+      <li>
+        <img src="../../assets/Icons/cart.svg" alt="cart" width="30" height="30">
+        <span class="cart-badge" id="cart-count">0</span>
+      </li>
+    </a>
+  </ul>
+  <script>
+    function updateCartBadge() {
+      const cartList = JSON.parse(localStorage.getItem('myShoppingChat')) || [];
+      const totalQuantity = cartList.reduce((sum, item) => sum + item.quantity, 0);
+      const badge = document.getElementById('cart-count');
+      if (badge) {
+        badge.textContent = totalQuantity;
+        badge.style.display = totalQuantity > 0 ? 'flex' : 'none';
+      }
+    }
+
+    function checkAuth() {
+      const checkAuthUrl = '../../pages/login/check_auth.php';
+      fetch(checkAuthUrl)
+        .then(response => response.json())
+        .then(data => {
+          const signInLink = document.querySelector('.sign-in-button');
+          if (data.isLoggedIn && signInLink) {
+            signInLink.href = '../../pages/login/logout.php';
+            signInLink.innerHTML = '';
+            const li = document.createElement('li');
+            li.textContent = `Logout (${data.userName})`;
+            signInLink.appendChild(li);
+
+            // Add Admin Link
+            const adminLink = document.createElement('a');
+            adminLink.href = '../../pages/admin/admin.php';
+            adminLink.target = '_parent';
+            const adminLi = document.createElement('li');
+            adminLi.textContent = 'Admin';
+            adminLink.appendChild(adminLi);
+
+            // Insert Admin link before the Sign In button
+            signInLink.parentNode.insertBefore(adminLink, signInLink);
+          }
+        })
+        .catch(err => {
+          // Silently fail if PHP server is not running
+        });
+    }
+
+    // Initial load
+    updateCartBadge();
+    checkAuth();
+
+    // Listen for storage changes 
+    window.addEventListener('storage', updateCartBadge);
+
+    // Poll every 500ms just in case storage event is missed or not supported across frames in some specific envs
+    setInterval(updateCartBadge, 1000);
+  </script>
+</header>

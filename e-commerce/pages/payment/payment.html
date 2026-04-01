@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="payment.css">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <title>Payment</title>
+</head>
+
+<body style="font-family: 'Open Sans', sans-serif; display: flex; flex-direction: column; align-items: center;">
+  <iframe src="../../components/header/header.html" style="border: none; width: 100%;height: 70px;"></iframe>
+  <div class="payment-container">
+
+
+    <label for="card-number">Card Number
+      <input type="number" placeholder="0000 0000 0000 0000">
+    </label>
+
+
+    <div class="bottom-inputs">
+      <div class="footer">
+        <label for="expiration-date">Expiration Date
+          <input type="number" placeholder="Expiration Date" style="width: 100px;">
+        </label>
+        <label for="cvv">
+          CVV
+          <input type="number" placeholder="CVV" style="width: 100px;">
+        </label>
+      </div>
+      <div class="footer">
+
+        <button class="pay-btn">Pay Now</button>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <img src="../../assets/Icons/visa.svg" alt="visa" width="60px">
+          <img src="../../assets/Icons/mastercard.svg" alt="mastercard" width="50px">
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

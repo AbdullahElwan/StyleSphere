@@ -1,0 +1,187 @@
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+#home {
+  font-family: 'Open Sans', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+
+}
+
+.banner {
+  width: 85%;
+  height: 600px;
+  background-color: rgba(128, 128, 128, 0.1);
+  border-radius: 20px;
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+
+}
+
+
+
+.banner-title {
+  font-weight: bold;
+  font-size: 60px;
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 100px;
+}
+
+.banner-title .unique {
+
+  width: 260px;
+  border-radius: 2px;
+  background-color: #b081af;
+
+
+}
+
+.banner-title .let {
+  background-color: white;
+  font-weight: bold;
+  width: 260px;
+  text-align: center;
+  border-radius: 2px;
+
+}
+
+.banner-title .banner-description {
+  font-size: 16px;
+  font-weight: normal;
+  color: gray;
+
+}
+
+.banner .btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  box-sizing: border-box;
+  border: none;
+  width: 200px;
+  border-radius: 10px;
+  padding: 15px 40px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 16px;
+  transition: all 0.3s ease-in-out;
+  color: white;
+  background-color: black;
+}
+
+.banner .btn:hover {
+  opacity: 0.7;
+}
+
+.home-image {
+  width: 70%;
+  object-fit: contain;
+  display: flex;
+  align-self: flex-end;
+}
+
+.brands {
+  display: flex;
+  height: 50px;
+  width: 85%;
+  align-items: center;
+  justify-content: space-around;
+
+}
+
+.brands img {
+  width: 70px;
+
+}
+
+
+.brands .obey img {
+  width: 60px;
+}
+
+.brands .hm img {
+  width: 50px;
+}
+
+.brands .shopify img {
+
+  width: 100px;
+
+}
+
+.new-section {
+  width: 85%;
+  margin-top: 20px;
+
+
+}
+
+.new-section .new-section-title {
+  border-bottom: 2px solid #f05123;
+  width: fit-content;
+  font-weight: 900;
+  font-size: 35px;
+}
+
+.clothes-section {
+  width: 100%;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-around;
+
+}
+
+.clothes-card {
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  width: 350px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.clothes-card:hover {
+  transform: scale(1.02);
+}
+
+.clothes-card-image {
+  height: 450px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+
+.clothes-card img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.clothes-card h3 {
+  font-weight: bold;
+  margin-bottom: 0;
+  font-size: 20px;
+}
+
+.clothes-card .explore {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+.clothes-card p,
+h2 {
+  color: gray;
+}

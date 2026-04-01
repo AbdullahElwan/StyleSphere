@@ -1,0 +1,63 @@
+header {
+  height: 70px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  font-family: 'Open Sans', sans-serif;
+  position: fixed;
+}
+
+.header-list {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin: 0;
+  padding: 0 40px;
+  list-style: none;
+}
+
+.header-list a {
+  padding: 10px 15px;
+  cursor: pointer;
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: bold;
+  transition: color 0.3s ease;
+  text-decoration: none;
+  color: #000;
+}
+
+.header-list a:hover {
+  color: #f05123;
+}
+
+.header-list .sign-in-button:hover {
+  background-color: black;
+  opacity: 1;
+  color: white;
+  border-radius: 5px;
+}
+
+.cart-container li {
+  position: relative;
+  display: flex !important;
+  align-items: center;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: #f05123;
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 10px;
+  font-weight: bold;
+}

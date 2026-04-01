@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Login</title>
+    <link rel="stylesheet" href="login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <iframe src="../../components/header/header.html" style="border: none; width: 100%;height: 70px;"></iframe>
+
+    <div class="sign-in-and-sign-up">
+        <div class="sign-in">
+            <h2 class="title">I already have an account</h2>
+            <span>Sign in with your email and password</span>
+
+            <form action="auth.php" method="POST">
+                <input type="hidden" name="action" value="login">
+                <div class="group">
+                    <input class="form-input" type="email" name="email" required>
+                    <label class="form-input-label">Email</label>
+                </div>
+                <div class="group">
+                    <input class="form-input" type="password" name="password" required>
+                    <label class="form-input-label">Password</label>
+                </div>
+
+                <div class="buttons">
+                    <button type="submit" class="custom-button">Sign In</button>
+                    <button type="button" class="custom-button google-sign-in">Sign in with Google</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="sign-up">
+            <h2 class="title">I do not have an account</h2>
+            <span>Sign up with your email and password</span>
+
+            <form action="auth.php" method="POST">
+                <input type="hidden" name="action" value="register">
+                <div class="group">
+                    <input class="form-input" type="text" name="display_name" required>
+                    <label class="form-input-label">Display Name</label>
+                </div>
+                <div class="group">
+                    <input class="form-input" type="email" name="email" required>
+                    <label class="form-input-label">Email</label>
+                </div>
+                <div class="group">
+                    <input class="form-input" type="password" name="password" required>
+                    <label class="form-input-label">Password</label>
+                </div>
+                <div class="group">
+                    <input class="form-input" type="password" name="confirm_password" required>
+                    <label class="form-input-label">Confirm Password</label>
+                </div>
+
+                <button type="submit" class="custom-button">Sign Up</button>
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+        window.onload = function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const error = urlParams.get('error');
+            const success = urlParams.get('success');
+
+            if (error) {
+                if (error === 'password_mismatch') alert('Passwords do not match.');
+                else if (error === 'email_exists') alert('Email already exists.');
+                else if (error === 'registration_failed') alert('Registration failed. Please try again.');
+                else if (error === 'invalid_credentials') alert('Invalid email or password.');
+            } else if (success) {
+                if (success === 'registered') alert('Registration successful! Please login.');
+            }
+
+            // Clean URL
+            if (error || success) {
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        }
+    </script>
+</body>
+
+</html>
